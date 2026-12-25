@@ -1,15 +1,23 @@
 <!doctype html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Dashboard Dapur Hann</title>
-<link rel="stylesheet" href="css/style.css"></head>
-<body><main class="admin">
-<h2>Dashboard Dapur Hann</h2><p id="msg" role="status"></p>
-<form id="login" hidden><label>Email<input name="email" type="email" required></label><label>Kata laluan<input name="pass" type="password" required></label><button>Log masuk</button></form>
-<section id="panel" hidden>
-<p><button id="import" type="button" hidden>Pindahkan 7 masakan awal ke sini</button></p>
-<form id="form"><label>Nama<input name="name" required maxlength="50"></label><label>Deskripsi<textarea name="desc" rows="3" required></textarea></label><label>Foto (PNG tanpa background)<input name="photo" type="file" accept="image/*" required></label><button>Simpan masakan</button> <button id="cancel" type="button" hidden>Batal edit</button></form>
-<div id="list"></div><p><button id="out">Log keluar</button></p>
-</section></main>
+<meta name="robots" content="noindex"><title>Dashboard Hann</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css"></head>
+<body>
+<div id="toast" role="status"></div>
+<form id="login" class="box" hidden><h1>Dashboard Hann</h1><label>Email<input name="email" type="email" required></label><label>Kata laluan<input name="pass" type="password" required></label><button class="btn">Log masuk</button></form>
+<p id="msg" role="status"></p>
+<div id="panel" hidden>
+<aside><h1>Dashboard Hann</h1>
+<button class="tab on" data-view="input">＋ Input</button>
+<button class="tab" data-view="gallery">▦ Food Gallery</button>
+<button class="tab" id="out">↩ Log keluar</button></aside>
+<main>
+<section id="input"><h2>Tambah masakan</h2>
+<form id="form" class="box"><label>Nama<input name="name" required maxlength="50" placeholder="Contoh: Ayam Percik"></label><label>Deskripsi<textarea name="desc" rows="4" required placeholder="Cerita pendek tentang masakan ini"></textarea></label><label>Foto (PNG tanpa background)<input name="photo" type="file" accept="image/*" required></label>
+<div class="actions"><button class="btn">Simpan masakan</button><button id="cancel" class="btn soft" type="button" hidden>Batal edit</button></div></form></section>
+<section id="gallery" hidden><h2>Food Gallery</h2><button id="import" class="btn" type="button" hidden>Pindahkan 7 masakan awal ke sini</button><div id="list"></div></section>
+</main></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
