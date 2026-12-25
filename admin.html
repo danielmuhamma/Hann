@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Dashboard Dapur Hann</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body><main class="admin">
+<h2>Dashboard Dapur Hann</h2><p id="msg" role="status"></p>
+<form id="login" hidden><label>Email<input name="email" type="email" required></label><label>Kata laluan<input name="pass" type="password" required></label><button>Log masuk</button></form>
+<section id="panel" hidden>
+<p><button id="import" type="button" hidden>Pindahkan 7 masakan awal ke sini</button></p>
+<form id="form"><label>Nama<input name="name" required maxlength="50"></label><label>Deskripsi<textarea name="desc" rows="3" required></textarea></label><label>Foto (PNG tanpa background)<input name="photo" type="file" accept="image/*" required></label><button>Simpan masakan</button> <button id="cancel" type="button" hidden>Batal edit</button></form>
+<div id="list"></div><p><button id="out">Log keluar</button></p>
+</section></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script><script src="js/data.js"></script><script src="js/admin.js"></script></body></html>
